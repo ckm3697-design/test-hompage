@@ -1,0 +1,753 @@
+/* =========================================================
+   site-overrides.css
+   템플릿 원본 파일(style.css, templatehouse.css)은 건드리지 않고,
+   삼원 홈페이지에 맞춘 색상·레이아웃·추가 구성요소는 모두 여기서 정의합니다.
+   ========================================================= */
+
+:root {
+  /* 삼원 브랜드 컬러 (블루 계열) */
+  --primary: #1B54D6;
+  --primary-rgb: 27, 84, 214;
+  --secondary: #0E2A4D;
+  --secondary-rgb: 14, 42, 77;
+}
+
+/* ===== 메인 배너: 현장 사진 + 글씨가 잘 읽히도록 남색 필터 =====
+   사진을 바꾸려면 images_custom/hero-main.jpg 파일만 교체하면 됩니다. */
+.properties-N4 {
+  background:
+    linear-gradient(90deg, rgba(10, 28, 52, 0.82) 0%, rgba(10, 28, 52, 0.55) 55%, rgba(10, 28, 52, 0.3) 100%),
+    url(../images_custom/hero-main.jpg) no-repeat center / cover !important;
+}
+@media (max-width: 992px) {
+  .properties-N4 {
+    background:
+      linear-gradient(180deg, rgba(10, 28, 52, 0.7) 0%, rgba(10, 28, 52, 0.55) 100%),
+      url(../images_custom/hero-main.jpg) no-repeat center / cover !important;
+  }
+}
+
+/* ===== 현재 페이지 표시 (다중 페이지 내비게이션) ===== */
+.properties-N1 .header-gnblink.active span {
+  color: var(--primary);
+}
+.properties-N1 .header-gnblink.active span::after {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  width: 100%;
+  height: 0.2rem;
+  background: var(--primary);
+  transform: scaleX(1);
+}
+.fullmenu-gnblink.active span {
+  color: var(--primary);
+}
+
+/* ===== 로고 색 반전 해제 =====
+   원본 템플릿은 헤더가 투명할 때 로고를 흰색으로 반전시키는 효과가 있었지만,
+   삼원 로고는 항상 원래 색 그대로 보이게 고정합니다. */
+.properties-N1.header-top-active .header-title img,
+.properties-N1.header-top-active:hover .header-title img {
+  filter: none !important;
+}
+
+/* ===== 네비게이션 바 색상 고정 =====
+   스크롤 위치와 상관없이 헤더 배경·글자·아이콘 색을 고정합니다. */
+.properties-N1,
+.properties-N1.header-top-active,
+.properties-N1.header-top-active:hover {
+  background: var(--white) !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+.properties-N1.header-top-active .header-gnblink span,
+.properties-N1.header-top-active:hover .header-gnblink span {
+  color: var(--black) !important;
+}
+.properties-N1.header-top-active .header-right .ico-hamburger,
+.properties-N1.header-top-active:hover .header-right .ico-hamburger {
+  background: var(--black) !important;
+}
+
+/* ===== 서브 페이지 상단 배너 =====
+   고정 헤더 아래에서 본문이 너무 위쪽에 붙어 보이지 않도록 둔 배너입니다. */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 12.5rem 0 4.4rem;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(47, 111, 237, 0.35), transparent 55%),
+    radial-gradient(circle at 88% 80%, rgba(255, 255, 255, 0.08), transparent 45%),
+    linear-gradient(135deg, #0E2A4D 0%, #123B6B 55%, #1B54D6 130%);
+  color: #ffffff;
+}
+.page-banner-icon {
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16rem;
+  height: 16rem;
+  opacity: 0.16;
+  pointer-events: none;
+}
+.page-banner-icon img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+}
+.page-banner-inner {
+  position: relative;
+  z-index: 1;
+}
+.page-banner-eyebrow {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  color: #9DC0FF;
+  margin-bottom: 1rem;
+}
+.page-banner-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+@media (max-width: 992px) {
+  .page-banner {
+    padding: 11rem 0 3.6rem;
+  }
+  .page-banner-title {
+    font-size: 2.4rem;
+  }
+  .page-banner-icon {
+    width: 11rem;
+    height: 11rem;
+    right: -1.5rem;
+  }
+}
+
+/* ===== 서브 페이지: 좌측 소분류 이동 박스 + 콘텐츠 ===== */
+.subpage-wrap {
+  padding: 6rem 0 8rem;
+}
+.subpage-layout {
+  display: flex;
+  gap: 4rem;
+  align-items: flex-start;
+}
+.subnav-box {
+  flex: 0 0 24rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.25);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #ffffff;
+  position: sticky;
+  top: 12rem;
+}
+.subnav-box .subnav-title {
+  padding: 1.8rem 2rem;
+  background: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+.subnav-list {
+  list-style: none;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.subnav-list a {
+  display: block;
+  padding: 1.2rem 1.4rem;
+  border-radius: 0.6rem;
+  font-size: 1.5rem;
+  color: #4B5560;
+  transition: background 0.2s, color 0.2s;
+}
+.subnav-list a:hover {
+  background: rgba(var(--primary-rgb), 0.08);
+  color: var(--primary);
+}
+.subnav-list a.active {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+}
+.subnav-group {
+  padding: 0.8rem 0.8rem 0;
+}
+.subnav-group:first-child {
+  padding-top: 0.8rem;
+}
+.subnav-group-label {
+  display: block;
+  padding: 0.8rem 1.4rem 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+}
+.subnav-group .subnav-list {
+  padding: 0;
+}
+.subpage-content {
+  flex: 1;
+  min-width: 0;
+}
+/* 좁은 화면: 박스를 내용 높이에 맞추고 위아래로 쌓습니다 */
+@media (max-width: 992px) {
+  .subpage-layout {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .subnav-box {
+    position: static;
+    width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+  }
+  .subpage-content {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .subnav-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .subnav-list a {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+/* ===== 회사개요: ABOUT SAMWON ===== */
+.properties-N5 .title-area:has(+ .about-intro) {
+  margin-bottom: 2.4rem;
+}
+.about-intro {
+  max-width: 76rem;
+  margin: 0 auto 8rem;
+  text-align: center;
+  font-size: 1.6rem;
+  line-height: 1.85;
+  color: #54648A;
+}
+@media (max-width: 992px) {
+  .about-intro {
+    margin-bottom: 4rem;
+    font-size: 1.5rem;
+  }
+}
+/* 설명 문단이 6줄에서 "…"로 잘리지 않고 끝까지 보이게 합니다 */
+.properties-N5 .desc p {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  text-overflow: clip;
+  line-height: 1.75;
+}
+
+/* ===== 인사말 ===== */
+.greeting-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3.2rem;
+  margin-bottom: 1.2rem;
+}
+.greeting-top .title-area {
+  flex: 1;
+}
+.greeting-photo {
+  flex: 0 0 16rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.1), rgba(var(--secondary-rgb), 0.08));
+  position: relative;
+}
+.greeting-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.greeting-photo.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.greeting-photo.is-empty::after {
+  content: "대표이사 사진\A준비중입니다";
+  white-space: pre-line;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--primary);
+  line-height: 1.6;
+}
+@media (max-width: 992px) {
+  .greeting-top {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+  }
+}
+.greeting-lead {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 2.4rem 0 3rem;
+  color: var(--secondary);
+}
+.greeting-desc p {
+  color: #54648A;
+  font-size: 1.55rem;
+  line-height: 1.8;
+  margin-bottom: 1.8rem;
+  max-width: 64rem;
+}
+.greeting-sign {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(var(--primary-rgb), 0.2);
+}
+.greeting-sign .p2 {
+  color: #54648A;
+}
+
+/* ===== 회사 연혁: 세로 타임라인 ===== */
+.timeline-premium {
+  position: relative;
+  margin-top: 3.6rem;
+}
+.timeline-premium::before {
+  content: "";
+  position: absolute;
+  left: 2.8rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary) 0%, rgba(var(--primary-rgb), 0.12) 100%);
+}
+.timeline-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 2.8rem;
+  padding-bottom: 3.6rem;
+}
+.timeline-row:last-child {
+  padding-bottom: 0;
+}
+.timeline-dot {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 5.6rem;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 24px -10px rgba(var(--primary-rgb), 0.55);
+}
+.timeline-row:first-child .timeline-dot {
+  background: var(--primary);
+}
+.timeline-card {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid rgba(var(--primary-rgb), 0.15);
+  border-radius: 0.8rem;
+  padding: 2rem 2.6rem;
+  box-shadow: 0 14px 30px -22px rgba(14, 42, 77, 0.3);
+  margin-top: 0.6rem;
+}
+.timeline-card strong {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+.timeline-card p {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--secondary);
+  line-height: 1.5;
+}
+@media (max-width: 992px) {
+  .timeline-premium::before {
+    left: 2.2rem;
+  }
+  .timeline-dot {
+    flex: 0 0 4.4rem;
+    width: 4.4rem;
+    height: 4.4rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* ===== 제품안내: 품목 표 =====
+   규격은 값마다 구분선(|)으로 나눠 일반 글씨로 크게 표시합니다. */
+.spec-table-wrap {
+  margin-top: 3.2rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.18);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 14px 32px -26px rgba(14, 42, 77, 0.35);
+}
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.spec-table thead th {
+  background: var(--secondary);
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 1.8rem 2.4rem;
+  letter-spacing: 0.02em;
+}
+.spec-table tbody td {
+  padding: 2.2rem 2.4rem;
+  font-size: 1.55rem;
+  color: var(--secondary);
+  border-bottom: 1px solid rgba(var(--primary-rgb), 0.12);
+  background: #ffffff;
+  vertical-align: middle;
+}
+.spec-table tbody tr:nth-child(even) td {
+  background: rgba(var(--primary-rgb), 0.03);
+}
+.spec-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.spec-table tbody tr:hover td {
+  background: rgba(var(--primary-rgb), 0.07);
+}
+.spec-table td.col-item {
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: var(--secondary);
+  border-left: 4px solid var(--primary);
+  white-space: nowrap;
+}
+.spec-table td.col-size {
+  min-width: 26rem;
+}
+.size-chip {
+  display: inline-block;
+  font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 2;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.size-chip:not(:last-child)::after {
+  content: "|";
+  margin: 0 1.1rem;
+  font-weight: 400;
+  color: #C2CCDD;
+}
+.spec-table td.col-note {
+  color: #7A88A6;
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+.spec-table-note {
+  margin-top: 1.8rem;
+  font-size: 1.4rem;
+  color: #54648A;
+}
+.spec-table-note a {
+  color: var(--primary);
+  font-weight: 700;
+  border-bottom: 1px solid var(--primary);
+}
+@media (max-width: 992px) {
+  .spec-table thead {
+    display: none;
+  }
+  .spec-table, .spec-table tbody, .spec-table tr, .spec-table td {
+    display: block;
+    width: 100%;
+  }
+  .spec-table tbody tr {
+    padding: 2rem 2.4rem;
+  }
+  .spec-table td {
+    border-bottom: none;
+    border-left: none;
+    padding: 0.4rem 0;
+  }
+  .spec-table td.col-item {
+    border-left: none;
+    font-size: 1.8rem;
+  }
+  .spec-table td.col-size::before {
+    content: "규격 ";
+    display: block;
+    font-size: 1.2rem;
+    color: #7A88A6;
+    font-weight: 400;
+    margin-top: 0.8rem;
+  }
+  .spec-table td.col-note::before {
+    content: "비고 ";
+    display: block;
+    font-size: 1.2rem;
+    color: #7A88A6;
+    margin-top: 0.6rem;
+  }
+}
+
+/* ===== 오시는 길 · 문의하기: 좌측 지도 / 우측 주소+연락처 ===== */
+.location-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-top: 3.2rem;
+}
+.location-map-col {
+  position: sticky;
+  top: 12rem;
+}
+.location-map-frame {
+  border-radius: 0.8rem;
+  overflow: hidden;
+  border: 1px solid rgba(var(--primary-rgb), 0.18);
+  box-shadow: 0 14px 32px -26px rgba(14, 42, 77, 0.35);
+  min-height: 44rem;
+  background: rgba(var(--primary-rgb), 0.05);
+}
+.location-map-frame iframe,
+.location-map-frame img {
+  width: 100%;
+  height: 100%;
+  min-height: 44rem;
+  display: block;
+  border: 0;
+  object-fit: cover;
+}
+.location-address {
+  margin-bottom: 2.8rem;
+}
+.location-address strong {
+  display: block;
+  color: var(--secondary);
+  margin-bottom: 0.8rem;
+}
+.location-address p {
+  font-size: 1.55rem;
+  color: #54648A;
+  margin-bottom: 1.6rem;
+}
+@media (max-width: 992px) {
+  .location-split {
+    grid-template-columns: 1fr;
+  }
+  .location-map-col {
+    position: static;
+  }
+}
+/* 연락처 카드: 클릭 동작 없는 정보 표시용 */
+.contact-direct {
+  display: flex;
+  gap: 2.4rem;
+  margin-top: 3.2rem;
+  flex-wrap: wrap;
+}
+.contact-direct-card {
+  flex: 1 1 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 3.2rem 2.8rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.25);
+  border-radius: 0.8rem;
+  background: #ffffff;
+  cursor: default;
+}
+.contact-direct-card .cd-label {
+  font-size: 1.2rem;
+  color: var(--primary);
+  letter-spacing: 0.06em;
+}
+.contact-direct-card strong {
+  color: var(--secondary);
+  user-select: text;
+}
+.contact-direct-card .cd-sub {
+  font-size: 1.4rem;
+  color: #54648A;
+}
+.contact-direct-note {
+  margin-top: 2.4rem;
+  font-size: 1.4rem;
+  color: #54648A;
+}
+
+/* ===== 홈 화면: 흐르는 강점 배너 (꼬리물기) =====
+   문구 한 벌(.trust-marquee-group)을 site-custom.js가 이어 붙여서
+   끝과 처음이 끊김 없이 계속 왼쪽으로 흐르게 만듭니다. */
+.trust-marquee {
+  overflow: hidden;
+  background: var(--secondary);
+  padding: 2rem 0;
+}
+.trust-marquee-track {
+  display: flex;
+  width: max-content;
+}
+.trust-marquee.is-running .trust-marquee-track {
+  animation: samwon-marquee var(--marquee-duration, 40s) linear infinite;
+}
+.trust-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+.trust-marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-right: 4.8rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.trust-marquee-item::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7FA8F5;
+  display: inline-block;
+}
+@keyframes samwon-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee.is-running .trust-marquee-track { animation: none; }
+}
+
+/* ===== 홈 화면: WHY SAMWON 카드 ===== */
+.why-preview {
+  padding: 8rem 0;
+  background: transparent;
+}
+.why-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.4rem;
+  margin-top: 4rem;
+}
+.why-preview-card {
+  padding: 3.2rem 2.8rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: 0.8rem;
+  background: #ffffff;
+  text-align: left;
+}
+.why-preview-card img {
+  width: 4.4rem;
+  height: 4.4rem;
+  margin-bottom: 2rem;
+}
+.why-preview-card strong {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--secondary);
+}
+.why-preview-card p {
+  color: #54648A;
+  line-height: 1.6;
+}
+.why-preview-more {
+  margin-top: 3.6rem;
+  text-align: center;
+}
+
+/* ===== 홈 화면: 제품 카테고리 바로가기 타일 ===== */
+.product-tiles {
+  padding: 8rem 0;
+  background: transparent;
+}
+.product-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.product-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 3.6rem 2rem;
+  border: 1px solid rgba(var(--primary-rgb), 0.2);
+  border-radius: 0.8rem;
+  background: #ffffff;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.product-tile:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+  box-shadow: 0 16px 34px -18px rgba(var(--primary-rgb), 0.45);
+}
+.product-tile-img {
+  width: 7rem;
+  height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(var(--primary-rgb), 0.08);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.product-tile:hover .product-tile-img {
+  transform: scale(1.08) rotate(-4deg);
+}
+.product-tile-img img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+.product-tile-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+@media (max-width: 992px) {
+  .why-preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-tiles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
